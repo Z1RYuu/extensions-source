@@ -654,7 +654,7 @@ abstract class Jinmantiantang :
         private const val PAGE_SIZE = 80
         private const val FAVORITES_PAGE_SIZE = 20
         private const val FAVORITES_CACHE_MILLIS = 60_000L
-        private const val FAVORITES_MAX_PAGES = 100
+        private const val FAVORITES_MAX_PAGES = 150
         private const val FAVORITE_PATH = "/favorite/"
         private const val FAVORITE_ADD_NAME = "☆【未收藏】点两次加入收藏"
         private const val FAVORITE_REMOVE_NAME = "★【已收藏】点两次取消收藏"
