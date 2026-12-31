@@ -118,8 +118,10 @@ abstract class Jinmantiantang :
         }
 
         // The API's search: "A +B" is A and B, "A B" is A or B, "-A" leaves out A
-        val keywords = listOfNotNull(query.takeIf { it.isNotBlank() }) +
-            filters.filterIsInstance<TagFilter>().map { it.value }.filter { it.isNotEmpty() }
+        val filterTags = filters.filterIsInstance<TagFilter>().map { it.value }.filter { it.isNotEmpty() }
+        val tagQuery = parseTagQuery(query)?.let { TagQuery((it.include + filterTags).distinct(), it.exclude) }
+        if (tagQuery != null && tagQuery.include.isEmpty()) throw Exception("至少要有一个包含的标签，例如：a，-b")
+        val keywords = tagQuery?.toApiQuery() ?: (listOfNotNull(query.takeIf { it.isNotBlank() }) + filterTags).joinToString(" +")
         val sort = filters.firstInstance<SortFilter>().value
 
         if (keywords.isEmpty()) {
@@ -129,11 +131,13 @@ abstract class Jinmantiantang :
             return albumList(apiUrl("categories/filter", "page" to "$page", "c" to category, "o" to order))
         }
 
+        // A tag list searches tags unless another range is picked
+        val type = filters.firstInstance<TypeFilter>().value.let { if (tagQuery != null && it == "site") "tag" else it }
         val url = apiUrl(
             "search",
-            "search_query" to keywords.joinToString(" +"),
+            "search_query" to keywords,
             "o" to sort,
-            "search_type" to filters.firstInstance<TypeFilter>().value,
+            "search_type" to type,
             "page" to "$page",
         )
         val list = apiGet<AlbumListDto>(url)
@@ -285,9 +289,11 @@ abstract class Jinmantiantang :
 
     // Words split by spaces must all be found in the title, author or genre; "-word" leaves out a match
     private fun List<SManga>.filterFavorites(query: String): List<SManga> {
+        val tagQuery = parseTagQuery(query.lowercase())
         val terms = query.lowercase().split(' ', '\u3000').filter { it.isNotBlank() }
-        val exclude = terms.filter { it.length > 1 && it.startsWith("-") }.map { it.substring(1) }
-        val include = terms.filterNot { it.startsWith("-") }.map { it.removePrefix("+") }.filter { it.isNotEmpty() }
+        val exclude = tagQuery?.exclude ?: terms.filter { it.length > 1 && it.startsWith("-") }.map { it.substring(1) }
+        val include = tagQuery?.include
+            ?: terms.filterNot { it.startsWith("-") }.map { it.removePrefix("+") }.filter { it.isNotEmpty() }
         if (include.isEmpty() && exclude.isEmpty()) return this
         return filter { manga ->
             val text = "${manga.title} ${manga.author.orEmpty()} ${manga.genre.orEmpty()}".lowercase()
@@ -360,6 +366,7 @@ abstract class Jinmantiantang :
                 add(FavoritesSortFilter())
                 add(Filter.Header("收藏夹的搜索和排序在本地进行，首次会加载全部收藏"))
                 add(Filter.Separator())
+                add(Filter.Header("标签搜索：a，b 同时包含；a，-b 包含 a 不含 b"))
                 add(Filter.Header("搜索或选择标签时不按类型和时间筛选"))
                 filterData?.let { add(CategoryFilter(it.categories)) }
                 filterData?.tagGroups?.forEach { (name, tags) -> add(TagFilter(name, tags)) }
