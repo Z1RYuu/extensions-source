@@ -1,9 +1,9 @@
 {
-  "name": "zry516328-boop \u81ea\u7528\u6269\u5c55",
+  "name": "Z1RYuu \u81ea\u7528\u6269\u5c55",
   "badgeLabel": "MOD",
   "signingKey": "6f249a3a739c6754c6a92b0e1402334e20e302ef490fa3b4fdfbc27d92461983",
   "contact": {
-    "website": "https://github.com/zry516328-boop/extensions-source"
+    "website": "https://github.com/Z1RYuu/extensions-source"
   },
   "extensionList": {
     "extensions": [
@@ -11,9 +11,9 @@
         "name": "Jinman Tiantang Mod",
         "packageName": "eu.kanade.tachiyomi.extension.zh.jinmantiantangmod",
         "resources": {
-          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.jinmantiantangmod-v1.6.12.apk",
-          "iconUrl": "https://raw.githubusercontent.com/zry516328-boop/extensions-source/main/src/zh/jinmantiantangmod/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.jinmantiantangmod-v1.6.12.jar"
+          "apkUrl": "https://github.com/Z1RYuu/extensions-source/releases/download/ext-4c7eace-18/tachiyomi-zh.jinmantiantangmod-v1.6.12.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Z1RYuu/extensions-source/main/src/zh/jinmantiantangmod/res/mipmap-xhdpi/ic_launcher.png",
+          "jarUrl": "https://github.com/Z1RYuu/extensions-source/releases/download/ext-4c7eace-18/tachiyomi-zh.jinmantiantangmod-v1.6.12.jar"
         },
         "extensionLib": "1.6",
         "versionCode": "106012",
@@ -38,9 +38,9 @@
         "name": "Picacomic Mod",
         "packageName": "eu.kanade.tachiyomi.extension.zh.picacomicmod",
         "resources": {
-          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.picacomicmod-v1.6.1.apk",
-          "iconUrl": "https://raw.githubusercontent.com/zry516328-boop/extensions-source/main/src/zh/picacomicmod/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.picacomicmod-v1.6.1.jar"
+          "apkUrl": "https://github.com/Z1RYuu/extensions-source/releases/download/ext-4c7eace-18/tachiyomi-zh.picacomicmod-v1.6.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Z1RYuu/extensions-source/main/src/zh/picacomicmod/res/mipmap-xhdpi/ic_launcher.png",
+          "jarUrl": "https://github.com/Z1RYuu/extensions-source/releases/download/ext-4c7eace-18/tachiyomi-zh.picacomicmod-v1.6.1.jar"
         },
         "extensionLib": "1.6",
         "versionCode": "106001",
