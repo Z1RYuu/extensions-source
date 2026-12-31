@@ -11,13 +11,13 @@
         "name": "Jinman Tiantang Mod",
         "packageName": "eu.kanade.tachiyomi.extension.zh.jinmantiantangmod",
         "resources": {
-          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-093d8c5-16/tachiyomi-zh.jinmantiantangmod-v1.6.11.apk",
+          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.jinmantiantangmod-v1.6.12.apk",
           "iconUrl": "https://raw.githubusercontent.com/zry516328-boop/extensions-source/main/src/zh/jinmantiantangmod/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-093d8c5-16/tachiyomi-zh.jinmantiantangmod-v1.6.11.jar"
+          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.jinmantiantangmod-v1.6.12.jar"
         },
         "extensionLib": "1.6",
-        "versionCode": "106011",
-        "versionName": "1.6.11",
+        "versionCode": "106012",
+        "versionName": "1.6.12",
         "contentWarning": "CONTENT_WARNING_NSFW",
         "sources": [
           {
@@ -38,9 +38,9 @@
         "name": "Picacomic Mod",
         "packageName": "eu.kanade.tachiyomi.extension.zh.picacomicmod",
         "resources": {
-          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-093d8c5-16/tachiyomi-zh.picacomicmod-v1.6.1.apk",
+          "apkUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.picacomicmod-v1.6.1.apk",
           "iconUrl": "https://raw.githubusercontent.com/zry516328-boop/extensions-source/main/src/zh/picacomicmod/res/mipmap-xhdpi/ic_launcher.png",
-          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-093d8c5-16/tachiyomi-zh.picacomicmod-v1.6.1.jar"
+          "jarUrl": "https://github.com/zry516328-boop/extensions-source/releases/download/ext-4c7eace-17/tachiyomi-zh.picacomicmod-v1.6.1.jar"
         },
         "extensionLib": "1.6",
         "versionCode": "106001",
